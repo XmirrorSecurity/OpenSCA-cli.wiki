@@ -1,27 +1,17 @@
-[English](./Home) | [简体中文](./Home‐zh_CN)
+[English](./Home) | [简体中文](./Chinese)
 
 # 目录
 
-- [关于 OpenSCA](./About_OpenSCA-zh_CN)
-- [快速开始](./Quick_Start-zh_CN)
-- [用户指南](./User_Guide/)
-    - [安装](./User_Guide/Installation-zh_CN.md)
-    - [扫描](./User_Guide/Scanning/)
-        - [依赖分析](./User_Guide/Scanning/Dependency_Analysis-zh_CN.md)
-        - [连接漏洞库](./User_Guide/Scanning/Connectiong_to_Vulnerability_Databases-zh_CN.md)
-    - [查看结果](./User_Guide/Viewing_Results-zh_CN.md)
-    - [生成报告](./User_Guide/Generating_Reports/)
-        - [SBOM](./User_Guide/Generating_Reports/SBOM-zh_CN.md)
-        - [检测报告](./User_Guide/Generating_Reports/Reports-zh_CN.md)
-    - [参数说明](./User_Guide/Parameter_Explanations-zh_CN.md)
-    - [Docker](./User_Guide/Docker-zh_CN.md)
-- [集成配置](./Integrations/)
-    - [IDE 插件](./Integrations/IDE_Plugins-zh_CN.md)
-    - [CI/CD](./Integrations/CICD-zh_CN.md)
-- 开发者指南
-    - [贡献指南](./Contributing_Guideline-v1.0-zh_CN.md)
-    - [代码规范](./Code_Standards-zh_CN.md)
-- [常见问题](./Troubleshooting-zh_CN.md)
+- [目录](#目录)
+- [关于 OpenSCA](#关于-opensca)
+- [支持语言 \& 包管理器](#支持语言--包管理器)
+- [检测流程](#检测流程)
+- [快速开始](#快速开始)
+  - [视频教程](#视频教程)
+  - [使用二进制](#使用二进制)
+    - [下载安装](#下载安装)
+    - [开始检测](#开始检测)
+  - [使用 Docker](#使用-docker)
 
 # 关于 OpenSCA
 
@@ -50,3 +40,61 @@ OpenSCA 是 SCA 技术原理的开源实现。作为[悬镜安全](https://www.x
 # 检测流程
 
 ![DetectionProcess](https://github.com/XmirrorSecurity/OpenSCA-cli/blob/master/resources/DetectionProcess-zh_CN.png?raw=true)
+
+# 快速开始
+
+## 视频教程
+
+<video width="320" height="240" controls="controls" poster="https://opensca.xmirror.cn/docs/assets/img/poster_cli.d9973be2.png" style="width: 100%; max-height: 500px; height: auto;" jm_neat="328132609"><source src="https://opensca.xmirror.cn/docs/assets/media/cli.1bed8c1c.mp4" type="video/mp4">
+您的浏览器不支持 video 标签。
+</video>
+
+## 使用二进制
+
+### 下载安装
+
+- 方式一：使用一键安装脚本
+  - Mac/Linux 用户可通过以下命令下载并安装
+    ```shell
+    curl -sSL https://raw.githubusercontent.com/XmirrorSecurity/OpenSCA-cli/master/scripts/install.sh | sh
+
+    # 如果在下载中遇到网络问题，可尝试使用以下命令
+    curl -sSL https://gitee.com/XmirrorSecurity/OpenSCA-cli/raw/master/scripts/install.sh | sh -s -- gitee
+    ```
+- 方式二：Mac/Linux 用户可通过 `Homebrew` 下载安装
+  ```shell
+  brew install opensca-cli
+  ```
+- 方式三：从 [GitHub]() 或 [Gitee]() 下载对应系统架构的可执行程序压缩包，并解压到本地任意目录下
+
+### 开始检测
+
+**检测指定目录的依赖关系**
+
+```shell
+opensca-cli -path {替换为要检测的目录}
+```
+
+**检测指定目录的依赖关系，并通过云端数据库获取许可证以及漏洞信息**
+
+> 您需要先[注册](https://opensca.xmirror.cn/register)并获取 token
+
+```shell
+opensca-cli -path {替换为要检测的目录} -token {替换为您的 token}
+```
+
+## 使用 Docker
+
+**检测指定目录的依赖关系**
+
+```shell
+docker run -ti --rm -v {替换为要检测的目录}:/src opensca/opensca-cli:latest
+```
+
+**检测指定目录的依赖关系，并通过云端数据库获取许可证以及漏洞信息**
+
+> 您需要先[注册](https://opensca.xmirror.cn/register)并获取 token
+
+```shell
+docker run -ti --rm -v {替换为要检测的目录}:/src opensca/opensca-cli:latest -token {替换为您的 token}
+```
