@@ -1,13 +1,13 @@
 Welcome to the OpenSCA wiki!
 
-[English](./Home) | [简体中文](./README-zh-CN.md)
+[English](./Home) | [简体中文](./Home-zh_CN)
 
 # Table of Contents
 
-- [About OpenSCA](./About_OpenSCA.md)
-- [Quick Start](./Quick_Start.md)
+- [About OpenSCA](./About_OpenSCA)
+- [Quick Start](./Quick_Start)
 - [User Guide](./User_Guide/)
-  - [Installation](./User_Guide/Installation.md)
+  - [Installation](./User_Guide/Installation)
   - [Scanning](./User_Guide/Scanning/)
     - [Dependency Analysis](./User_Guide/Scanning/Dependency_Analysis.md)
     - [Connecting to Vulnerability Databases](./User_Guide/Scanning/Connectiong_to_Vulnerability_Databases.md)
