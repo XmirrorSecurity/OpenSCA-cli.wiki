@@ -1,9 +1,9 @@
-[English](./Home) | [简体中文](./README-zh-CN.md)
+[English](./Home) | [简体中文](./Home‐zh_CN)
 
 # 目录
 
-- [关于 OpenSCA](./About_OpenSCA-zh_CN.md)
-- [快速开始](./Quick_Start-zh_CN.md)
+- [关于 OpenSCA](./About_OpenSCA-zh_CN)
+- [快速开始](./Quick_Start-zh_CN)
 - [用户指南](./User_Guide/)
     - [安装](./User_Guide/Installation-zh_CN.md)
     - [扫描](./User_Guide/Scanning/)
